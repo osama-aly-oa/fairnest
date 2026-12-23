@@ -1,11 +1,7 @@
-import express from "express";
+import "dotenv/config";
+import { app } from "./app.js";
 
-const app = express();
 const port = Number(process.env.PORT ?? 4000);
-
-app.get("/health", (_request, response) => {
-  response.json({ status: "ok" });
-});
 
 app.listen(port, () => {
   console.log(`Backend listening on http://localhost:${port}`);

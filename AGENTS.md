@@ -13,23 +13,32 @@ FairNest helps families and roommates assign household chores, track completion 
 ## Repository layout
 
 - `frontend/src/app/` contains Next.js pages and layout; `frontend/src/components/ui/` contains UI components and `frontend/src/lib/` shared frontend utilities.
-- `backend/src/` contains the Express application entry point.
+- `backend/src/` contains the Express application and entry point. `backend/prisma/` contains the Prisma schema and migrations, and `backend/tests/` contains integration tests.
 - `package.json` and `package-lock.json` define the npm workspaces and locked dependencies.
 - [tasks.md](tasks.md) preserves the original planning backlog. GitHub Issues are the active backlog.
 
 ## Development and verification
 
-Use Node.js 22.13 or newer and npm. From the root:
+Use Node.js 22.13 or newer, npm and local PostgreSQL. From the root in PowerShell:
 
 ```sh
 npm ci
+Copy-Item backend/.env.example backend/.env
+```
+
+Create the dedicated `fairnest` and `fairnest_test` databases and configure `backend/.env` privately as described in [README.md](README.md). Then run:
+
+```powershell
+npm test
 npm run dev
 npm run build
 npm run lint
 npm run typecheck
 ```
 
-`dev` starts both servers. The frontend at port 3000 displays the backend health status from port 4000. Run a workspace command with `npm run <command> -w frontend` or `-w backend`. There is no test script yet.
+`dev` starts both servers. The frontend at port 3000 displays the backend health status from port 4000. Run a workspace command with `npm run <command> -w frontend` or `-w backend`. Tests use `TEST_DATABASE_URL` for the separate test database. Use `npm run test:watch` for watch mode. Docker Compose is optional and unverified. See the README for its port configuration.
+
+Use `npm run db:generate` to generate the Prisma client, `npm run db:migrate -- --name <name>` to create and apply development migrations, and `npm run db:deploy` to apply existing migrations. The initial schema has no domain models or migrations. Keep generated migrations with schema changes. See [README.md](README.md) for environment setup.
 
 ## Conventions
 
