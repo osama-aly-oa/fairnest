@@ -45,6 +45,7 @@ Use `npm run db:generate` to generate the Prisma client, `npm run db:migrate -- 
 - Follow existing TypeScript and ESLint conventions. Keep frontend UI in the frontend workspace.
 - As backend features are added, organize them by feature. Keep HTTP handling in routes/controllers and business rules in services. Use Prisma queries directly unless an abstraction adds value.
 - Follow [process.md](process.md) for issue grooming, implementation, verification and review. Update documentation when behavior or setup changes.
+- Use [task-template.md](task-template.md) for feature-level specifications. The [Product Manager Agent](team/pm.md) grooms one issue at a time before implementation.
 
 ## Security and dependencies
 
@@ -58,3 +59,5 @@ Use `npm run db:generate` to generate the Prisma client, `npm run db:migrate -- 
 - [architecture.md](architecture.md) for technical direction and deferred decisions
 - [tasks.md](tasks.md) for the original planning backlog
 - [process.md](process.md) for the development workflow
+- [task-template.md](task-template.md) for the feature-level specification template
+- [team/pm.md](team/pm.md) for the Product Manager Agent role
